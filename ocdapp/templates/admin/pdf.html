@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Result</title>
+    <style type="text/css">
+        body{
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+        }
+        .tble_to_left{
+            width: 50%;
+            table-layout: fixed;
+        }
+        .tble_to_right{
+            width: 80%;
+            table-layout: fixed;
+        }
+        .tbl_desc_inv{
+            margin-top: 40px; 
+        }
+        .main_in_tbl{
+             border: 1px solid #ddd;
+        }
+        /* .main_in_tbl tr{
+            border:1px solid #ddd;
+         }*/
+        .main_in_tbl thead tr th{
+        border-bottom:1px solid #ddd;
+        border-right:1px solid #ddd;
+        padding: 10px;
+        }
+        .main_in_tbl tbody tr td{
+        /*border-bottom:1px solid #ddd;*/
+        border-right:1px solid #ddd;
+        padding: 30px;
+        color: #555;
+        }
+
+
+
+#customers {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+#customers td, #customers th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+#customers tr:nth-child(even){background-color: #f2f2f2;}
+
+#customers tr:hover {background-color: #ddd;}
+
+#customers th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+
+    </style>
+
+</head>
+
+<body>
+    <div>
+        <!-- <div style="margin: auto;text-align: center;margin-top: 70px;background: #fed55f;
+    padding: 20px 0;width: 80%;"> -->
+            <!-- <img src="../static/assets/images/logo.png" alt="homepage" class="light-logo" width="100" /> -->
+        <!-- </div> -->
+    </div>
+    <!-- <div class="back_btn">
+                    <a href="/view_completed_work/"><button class="bck_btn">Go Back</i></button></a>
+                </div> -->
+      <div style="width:100%;height:100px;display: block;margin-top:100px;padding-left: 100px;">
+        <h3><center>Instructions</center></h3>
+        <p style="font-size: 20px;">If patient's score less than or equal to 35 they are Normal,
+          If score above 35 and lessthan or equal to 45 they have modrate stage,<br>
+         If score above 45 then they have strong OCD symptoms...</p>
+
+      </div>
+
+    <div style="width:100%;height:100px;display: block;margin-top:50px;padding-left: 100px;">
+        <h3><center>RESULT</center></h3>
+
+        {% for x in var %}
+       <div class="container">
+         <div style="width:50%;float: left;">
+             <table  border="1" id="customers" align="center">
+                <tr>
+                    <th>OCD Answer Options</th>
+                    <th>Total Score</th>
+                    <th>User Name</th>
+                    <th>User Email</th>
+                    <th>User Phone Number</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>{{x.answer}}</td> 
+                    <td>{{x.total}}</td> 
+                    <td>{{x.user_ID.name}}</td> 
+                    <td>{{x.user_ID.email}}</td>
+                    <td>{{x.user_ID.Phone}}</td>  
+                    <td>{{x.status}}</td>                
+                </tr> 
+             </table>
+
+
+
+
+
+        </div>
+       </div>
+       {% endfor %}
+    </div>
+
+
+    <div class="container">
+        <div style="width: 90%;">
+            <p style="text-align: right;font-weight: 600;color:#0f62a5;"></p>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+
+{% extends 'user/base.html' %}
+
+{% block content %}
+
+
+<style type="text/css">
+	th{
+		background-color: #2e5cb8;
+		color: white;
+	}
+	.frm{
+	background: #fff;
+    height: 50px;
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    color: #252b33;
+    -webkit-appearance: none;
+    padding: 10px 16px;
+    border: 1px solid #dedede;
+    border-radius: 6px;
+    -webkit-border-radius: 6px;
+    -o-border-radius: 6px;
+    -moz-border-radius: 6px;
+    color: var(--para-color);
+    box-shadow: none;
+    font-family: 'Muli',sans-serif;
+
+	}
+	
+</style>
+<section class="w3l-apply-6" id="appointment">
+	<!-- /apply-6-->
+	<div class="apply-info py-5">
+		<div class="container py-lg-5 py-sm-3">
+			<div class="apply-grids-info row">
+				<div class="apply-gd-left col-lg-5">
+					<h4>Make an appointment</h4>
+					<p class="para-apply">We will send you a confirmation within 24 hours.
+						<br><strong>Emergency?</strong> Call 1-2554-2356-33
+					</p>
+					<div class="mt-lg-5 mt-4">
+						<div class="sub-apply mt-5">
+							<div class="apply-sec-info">
+								<div class="icon">
+									<img src="/static/assets/images/icon1.png" class="img-fluid">
+								</div>
+								<div class="appyl-sub-icon-info">
+									<h5><a href="blog-single.html">Immune system</a></h5>
+									<!-- <p>Lorem ipsum dolor sit amet,Ea a diam et dui elit, orci urna vel id neque. Donec
+										sed enim.</p> -->
+									<a href="#url" class="learn">Learn More <i class="fa fa-long-arrow-right ml-2"></i></a>
+								</div>
+							</div>
+						</div>
+						<div class="sub-apply mt-5">
+							<div class="apply-sec-info">
+								<div class="icon">
+									<img src="/static/assets/images/sthethoscope.png" class="img-fluid">
+								</div>
+								<div class="appyl-sub-icon-info">
+									<h5><a href="blog-single.html">Nutrition</a></h5>
+									
+									<a href="#url" class="learn">Learn More <i class="fa fa-long-arrow-right ml-2"></i></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="apply-gd-right offset-lg-1 col-lg-6 mt-lg-0 mt-5">
+					<div class="apply-form p-sm-5 p-4">
+						<h5>Gratitude Sheet</h5>
+                     <form action="/user_view_self_corner/" method="post">
+                     	{% csrf_token %}
+						<table border="1" class="table">
+							{% for x in var1 %}
+							<tr>
+								<th>I'M Gratiful For:</th><td><input type="text" name="txt1" class="form-control" value="{{x.gratitude1}}"></td></tr>
+								<tr>
+								<th>I'M Gratiful For:</th><td><input type="text" name="txt2" class="form-control" value="{{x.gratitude2}}"></td></tr>
+								<tr>
+								<th>I'M Gratiful For:</th><td><input type="text" name="txt3" class="form-control" value="{{x.gratitude3}}"></td></tr>
+								<tr>
+								<th>I'M Gratiful For:</th><td><input type="text" name="txt4" class="form-control" value="{{x.gratitude4}}"></td></tr>
+							</tr>
+							<tr><td colspan="2"><input type="submit" name="btn" value="Update"></td></tr>
+							{% endfor %}
+						</table>
+						</form>
+					</div>
+				</div>
+
+				<div class="apply-gd-left offset-lg-1 col-lg-6 mt-lg-0 mt-5"></div>
+                <br> <br> 
+
+				<div class="apply-gd-right offset-lg-1 col-lg-6 mt-lg-0 mt-5">
+					<div class="apply-form p-sm-5 p-4">
+						<h5>Tip Of The Day</h5>
+						<table border="1" class="table">
+								{% for x in tip %}
+							<tr><th>{{x.daytip}}</th></tr>
+								{% endfor %}
+
+						</table>
+					</div>
+				</div>
+
+				<div class="apply-gd-left offset-lg-1 col-lg-6 mt-lg-0 mt-5"></div>
+
+                <br> <br> 
+				<div class="apply-gd-right offset-lg-1 col-lg-6 mt-lg-0 mt-5">
+					<div class="apply-form p-sm-5 p-6">
+						<h5>My Journals</h5>
+						<form>
+							{% csrf_token %}
+					<label>Edit Journal Here..</label>
+					{% for i in journal %}
+				<input type="text" name="msg" class="form-control" value="{{i.msg}}">
+					<br>
+					{% endfor %}
+				<input type="submit" name="btn" class="btn btn-primary" value="Update">
+					
+						</form>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</section>
+  {% endblock %}

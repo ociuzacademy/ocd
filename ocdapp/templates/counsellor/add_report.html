@@ -1,0 +1,77 @@
+
+{% extends 'counsellor/header_footer.html' %}
+    
+{% block content %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0 text-dark">Add Reports here..</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <!-- Small boxes (Stat box) -->
+        
+<section class="content">
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"></h3>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <form action="/add_report/" method="POST">
+                      {% csrf_token %}
+                       <input type="text" name="id" hidden value="{{idd}}">
+
+                      <div class="form-group valid-form">
+                        <textarea  name="description" class="form-control" placeholder="Type Report Here.." required=""></textarea>
+                        <!-- <input type="text" class="form-control" id="name" name="question" placeholder="Add question" required=""> -->
+                      </div>
+                      
+                      <div class="col-sm-12 contact-right">
+
+        <input type="submit" value="Submit" style="margin-left: 180px; margin-top:10px; padding: 10px 15px; background:   #0080ff" >
+        </div>
+                    </form>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          <!-- /.card -->
+
+          
+            </div>
+            <!-- /.card-body -->
+          </div>
+          <!-- /.card -->
+        </div>
+        <!-- /.col -->
+      </div>
+      <!-- /.row -->
+    </section>
+
+        
+        <!-- /.row (main row) -->
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+  {% endblock %}
