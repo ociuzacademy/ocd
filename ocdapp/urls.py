@@ -18,8 +18,27 @@ urlpatterns = [
 	path('reject_counsellor/',views.reject_counsellor),
 	path('approve_counsellor/',views.approve_counsellor),
 	path('approved_counsellor/',views.approved_counsellor),
-	path('rejected_counsellor/',views.rejected_counsellor),
-	path('add_question/',views.add_question),
+
+
+    path(
+        "add_question/",
+        views.add_question,
+        name="add_question"
+    ),
+
+    path(
+        "generate-question/",
+        views.generate_question,
+        name="generate_question"
+    ),
+
+    path(
+        "save-question/",
+        views.save_question,
+        name="save_question"
+    ),
+
+
 	path('view_question/',views.view_question),
 	path('view_user/',views.view_user),
 	path('test_results/',views.test_results),

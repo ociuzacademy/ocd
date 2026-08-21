@@ -192,19 +192,105 @@ def rejected_counsellor(request):
         fromform=Tbl_Counsellor_registration.objects.all().filter(status="rejected")
         return render(request,'admin/rejected_counsellor.html',{'db':fromform})
 
+from django.shortcuts import render, redirect
+from .models import Tbl_Question
+from .utils import generate_mcq
+
+
+def generate_question(request):
+
+    if request.method == "POST":
+
+        topic = request.POST.get("topic")
+        difficulty = request.POST.get("difficulty")
+        question_type = request.POST.get("type")
+        count = int(request.POST.get("count", 1))
+
+        data = generate_mcq(
+            topic=topic,
+            difficulty=difficulty,
+            question_type=question_type,
+            count=count
+        )
+
+        if "error" in data:
+            return render(
+                request,
+                "admin/add_question.html",
+                {
+                    "error": data["error"]
+                }
+            )
+
+        return render(
+            request,
+            "admin/add_question.html",
+            {
+                "data": data
+            }
+        )
+
+    return redirect("add_question")
+
+
+def save_question(request):
+
+    if request.method == "POST":
+
+        Tbl_Question.objects.create(
+
+            question=request.POST.get("question"),
+
+            option1=request.POST.get("opn1"),
+
+            option2=request.POST.get("opn2"),
+
+            option3=request.POST.get("opn3"),
+
+            option4=request.POST.get("opn4")
+
+        )
+
+        return render(
+            request,
+            "admin/add_question.html",
+            {
+                "success": "AI Question Saved Successfully."
+            }
+        )
+
+    return redirect("add_question")
+
+
 def add_question(request):
-    if request.method=="POST":
-        name=request.POST["question"]
-        option1=request.POST["opn1"]
-        option2=request.POST["opn2"]
-        option3=request.POST["opn3"]
-        option4=request.POST["opn4"]
-        
-        a=Tbl_Question(question=name,option1=option1,option2=option2,option3=option3,option4=option4)
-        a.save()
-        return render(request,'admin/add_question.html',{'success':'Succesfully Registered'})
-    else:
-        return render(request,'admin/add_question.html')        
+
+    if request.method == "POST":
+
+        Tbl_Question.objects.create(
+
+            question=request.POST.get("question"),
+
+            option1=request.POST.get("opn1"),
+
+            option2=request.POST.get("opn2"),
+
+            option3=request.POST.get("opn3"),
+
+            option4=request.POST.get("opn4")
+
+        )
+
+        return render(
+            request,
+            "admin/add_question.html",
+            {
+                "success": "Question Added Successfully."
+            }
+        )
+
+    return render(request, "admin/add_question.html")
+
+
 def view_question(request):
     q=Tbl_Question.objects.all()
         # var=Tbl_Question.objects.all()

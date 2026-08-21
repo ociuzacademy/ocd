@@ -1,111 +1,358 @@
-
 {% extends 'admin/header_footer.html' %}
-    
+
 {% block content %}
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
+<div class="content-wrapper">
+
     <div class="content-header">
-      <div class="container-fluid">
-        <div class="row mb-2">
-          <div class="col-sm-6">
-            <h1 class="m-0 text-dark">Add Questions here..</h1>
-          </div><!-- /.col -->
-          <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
-              <li class="breadcrumb-item"><a href="#">Home</a></li>
-              
-            </ol>
-          </div><!-- /.col -->
-        </div><!-- /.row -->
-      </div><!-- /.container-fluid -->
+        <div class="container-fluid">
+
+            <div class="row mb-2">
+
+                <div class="col-sm-6">
+                    <h2 class="m-0">
+                        OCD Question Management
+                    </h2>
+                </div>
+
+            </div>
+
+        </div>
     </div>
-    <!-- /.content-header -->
 
-    <!-- Main content -->
+
     <section class="content">
-      <div class="container-fluid">
-        <!-- Small boxes (Stat box) -->
-        
-<section class="content">
-      <div class="row">
-        <div class="col-12">
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title"></h3>
+
+        <div class="container-fluid">
+
+            {% if success %}
+
+            <div class="alert alert-success">
+                {{ success }}
             </div>
-            <!-- /.card-header -->
-            <div class="card-body">
-              <form action="/add_question/" method="POST">
-                      {% csrf_token %}
-                      <div class="form-group valid-form">
-                        <textarea  name="question" class="form-control" placeholder="Add question" required=""></textarea>
-                        <!-- <input type="text" class="form-control" id="name" name="question" placeholder="Add question" required=""> -->
-                      </div>
-                      <div class="form-group valid-form">
-                        <input type="text" class="form-control" id="code" name="opn1" placeholder="Option 1" required="">
-                      </div>
-                      <div class="form-group has-feedback">
-                        <input type="text" class="form-control" name="opn2" placeholder="Option 2" data-error="That email address is invalid" required="">
-                        <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
-                      </div>
-                      <div class="form-group">
-                        <input type="text" data-toggle="validator" data-minlength="6" class="form-control" id="inputPassword" name="opn3" placeholder="Option 3" required="">
-                      </div>
-                      <div class="form-group">
-                        <input type="text" class="form-control" id="inputPasswordConfirm" data-match="#inputPassword" data-match-error="Whoops, these don't match" name="opn4" placeholder="Option 4" required="">
-                        <div class="help-block with-errors"></div>
-                      </div>
-                      
-                    
-                      <!-- <select name="country" class="form-control">
-                          <option disabled selected>select Country</option>
-                
-                           <option value="australia">Australia</option>
-                                 <option value="japan">Japan</option>
 
-                                     <option value="india">India</option>
+            {% endif %}
 
-                                     <option value="uk">UK</option>
+            {% if error %}
 
-                                     <option value="us">US</option>
-                                     <option value="oman">Oman</option>
-                                     <option value="germany">Germany</option>
-                                     
-               
-                    </select>   -->
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+
+            {% endif %}
 
 
+            <div class="row">
 
-                      
-                      
-                      <div class="col-sm-12 contact-right">
+                <!-- ===================== -->
+                <!-- Manual Question -->
+                <!-- ===================== -->
 
-        <input type="submit" value="Submit" style="margin-left: 180px; margin-top:10px; padding: 10px 15px; background:   #0080ff" >
+                <div class="col-md-6">
+
+                    <div class="card card-primary">
+
+                        <div class="card-header">
+
+                            <h3 class="card-title">
+
+                                Manual Question Entry
+
+                            </h3>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <form method="POST" action="{% url 'add_question' %}">
+
+                                {% csrf_token %}
+
+                                <div class="form-group">
+
+                                    <label>Question</label>
+
+                                    <textarea
+                                        class="form-control"
+                                        rows="3"
+                                        name="question"
+                                        required></textarea>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Option 1</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="opn1"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Option 2</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="opn2"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Option 3</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="opn3"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Option 4</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="opn4"
+                                        required>
+
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary">
+
+                                    Save Manual Question
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ===================== -->
+                <!-- AI Generator -->
+                <!-- ===================== -->
+
+                <div class="col-md-6">
+
+                    <div class="card card-success">
+
+                        <div class="card-header">
+
+                            <h3 class="card-title">
+
+                                Gemini AI Question Generator
+
+                            </h3>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <form
+                                method="POST"
+                                action="{% url 'generate_question' %}">
+
+                                {% csrf_token %}
+
+                                <div class="form-group">
+
+                                    <label>Topic</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="topic"
+                                        placeholder="Example : Checking Behaviour"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Difficulty</label>
+
+                                    <select
+                                        class="form-control"
+                                        name="difficulty">
+
+                                        <option>Easy</option>
+                                        <option>Medium</option>
+                                        <option>Hard</option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Question Type</label>
+
+                                    <select
+                                        class="form-control"
+                                        name="type">
+
+                                        <option>MCQ</option>
+                                        <option>Screening</option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>No. of Questions</label>
+
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        name="count"
+                                        value="1"
+                                        min="1"
+                                        max="1">
+
+                                </div>
+
+                                <button
+                                    class="btn btn-success"
+                                    type="submit">
+
+                                    Generate AI Question
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AI Generated Question -->
+
+                    {% if data %}
+
+                    <div class="card card-warning">
+
+                        <div class="card-header">
+
+                            <h3 class="card-title">
+
+                                AI Generated Question
+
+                            </h3>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <form
+                                method="POST"
+                                action="{% url 'save_question' %}">
+
+                                {% csrf_token %}
+
+                                <div class="form-group">
+
+                                    <label>Question</label>
+
+                                    <textarea
+                                        class="form-control"
+                                        rows="3"
+                                        name="question"
+                                        required>{{ data.question }}</textarea>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Option 1</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="opn1"
+                                        value="{{ data.option1 }}">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Option 2</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="opn2"
+                                        value="{{ data.option2 }}">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Option 3</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="opn3"
+                                        value="{{ data.option3 }}">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Option 4</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="opn4"
+                                        value="{{ data.option4 }}">
+
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-warning">
+
+                                    Save AI Question
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
         </div>
-                    </form>
-            </div>
-            <!-- /.card-body -->
-          </div>
-          <!-- /.card -->
 
-          
-            </div>
-            <!-- /.card-body -->
-          </div>
-          <!-- /.card -->
-        </div>
-        <!-- /.col -->
-      </div>
-      <!-- /.row -->
     </section>
 
-        
-        <!-- /.row (main row) -->
-      </div><!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
-  {% endblock %}
+</div>
+
+{% endblock %}

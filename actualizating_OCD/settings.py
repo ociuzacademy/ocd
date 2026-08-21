@@ -15,9 +15,11 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load .env file
-# load_dotenv()
-load_dotenv(BASE_DIR / '.env')
+load_dotenv(BASE_DIR / ".env")
+
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+
+# print("GOOGLE_API_KEY =", GOOGLE_API_KEY)   # Temporary test
 SECRET_KEY = 'django-insecure-!otx=#x07gg-!-1tx08f2%k#xcb$khek7=&m(j3fa21mje_!@x'
 
 DEBUG = True
